@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+
+    <form method="get" class="row mt-5 mb-5">
+        <div class="col">
+            <input type="text" name="search" class="form-control">
+        </div>
+        <div class="col">
+            <button type="submit" class="btn btn-success">search</button>
+        </div>
+        <div class="col">
+            <a href="{% url 'depts' %}">show all</a>
+        </div>
+    </form>
+
+    <div>
+        <h1>my name is {{s1}} </h1>
+    </div>
+    <div>
+        <h1>the tax is {{t}} </h1>
+    </div>
+
+    <div class="row mt-3">
+        {% for d in depts %}
+        <div class="col">
+            <div class="card">
+                <div class="card-body">
+                    <h1> {{d}} </h1>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+
+
+</div>
+
+{% endblock %}
